@@ -40,6 +40,19 @@ import homeFurnitureLayout from "@/assets/home-furniture-layout.jpg.asset.json";
 import res24Cover from "@/assets/res-24-cover.jpg.asset.json";
 import homeFurnitureCover from "@/assets/home-furniture-cover.jpg.asset.json";
 import homeFurniturePdf from "@/assets/my-home-furniture-layout.pdf.asset.json";
+import livingRoom01 from "@/assets/living-room-render-01.webp.asset.json";
+import livingRoom02 from "@/assets/living-room-render-02.webp.asset.json";
+import livingRoom03 from "@/assets/living-room-render-03.webp.asset.json";
+import residentialRenderingPdf from "@/assets/residential-rendering-project.pdf.asset.json";
+import residentialRendering01 from "@/assets/residential-rendering-01.jpg.asset.json";
+import residentialRendering02 from "@/assets/residential-rendering-02.jpg.asset.json";
+import residentialRendering03 from "@/assets/residential-rendering-03.jpg.asset.json";
+import residentialRendering04 from "@/assets/residential-rendering-04.jpg.asset.json";
+import residentialRendering05 from "@/assets/residential-rendering-05.jpg.asset.json";
+import residentialRendering06 from "@/assets/residential-rendering-06.jpg.asset.json";
+import residentialRendering07 from "@/assets/residential-rendering-07.jpg.asset.json";
+import residentialRendering08 from "@/assets/residential-rendering-08.jpg.asset.json";
+import walkthroughVideo from "@/assets/contemporary-living-room-walkthrough.mp4.asset.json";
 
 
 /**
@@ -51,9 +64,9 @@ import homeFurniturePdf from "@/assets/my-home-furniture-layout.pdf.asset.json";
 
 export const profile = {
   name: "Saksham Gupta",
-  tagline: "Interior Design | Space Planning | Visualization",
+  tagline: "Interior Design | Space Planning | 3D Visualization & Rendering",
   intro:
-    "Interior Design professional currently pursuing a Professional Diploma in Interior Designing, with practical exposure to residential design, space planning, 2D drafting, visualization, materials, and construction-site coordination.",
+    "Interior Design professional with practical experience in residential interiors, space planning, 2D drafting, 3D modelling and rendering, material selection, and on-site supervision. Interested in creating functional and visually balanced interior spaces.",
   email: "mr.saksham104@gmail.com",
   phone: "8718819869",
   linkedin: "https://www.linkedin.com/in/saksham-gupta-a01b1b289/",
@@ -65,10 +78,16 @@ export const skills = [
   "Space Planning",
   "2D Plan Drawing",
   "2D Rendering",
-  "Visualization",
+  "Architectural Visualization",
   "Materials and Finishes",
   "Construction-Site Coordination",
+  "3D Modelling",
+  "3D Rendering",
+  "Lighting and Material Visualization",
+  "Site Supervision",
 ];
+
+export const softwareProficiency = ["AutoCAD", "SketchUp", "Enscape", "Adobe Photoshop"];
 
 export const education = [
   {
@@ -83,15 +102,34 @@ export const education = [
   },
 ];
 
+export const experience = {
+  role: "Site Supervisor",
+  organization: "College Project Site",
+  type: "Academic Project | On-Site Experience",
+  description:
+    "Worked as a Site Supervisor at a college project site, gaining practical exposure to interior execution, construction activities and site coordination. The experience helped develop an understanding of how design drawings translate into physical spaces and how different stages of interior work are carried out on site.",
+  areas: [
+    "On-site supervision",
+    "Construction and interior execution",
+    "Understanding technical drawings",
+    "Material application and finishes",
+    "Site coordination",
+    "Practical understanding of design implementation",
+  ],
+};
+
 export type Project = {
   id: string;
   title: string;
+  category?: string;
   summary: string;
   description: string;
   cover: string;
   images: { src: string; caption: string }[];
-  materials: string[];
+  materials?: string[];
+  highlights?: string[];
   software: string[];
+  video?: { src: string; poster: string };
   /** Optional links shown in the project detail view. */
   links?: { label: string; href: string }[];
 };
@@ -99,8 +137,68 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "contemporary-living-room",
+    title: "Contemporary Living Room | 3D Visualization",
+    category: "Residential Interior Design & 3D Rendering",
+    summary:
+      "A contemporary living room designed around warm neutrals, contrasting textures, integrated lighting and a minimalist entertainment unit.",
+    description:
+      "This project explores a contemporary residential living space with an emphasis on visual balance, functionality and ambient lighting. The design combines dark wooden panelling, marble-finish surfaces, neutral upholstery and concealed lighting to create a warm and comfortable environment.\n\nThe entertainment wall serves as the focal point, complemented by a floating console, illuminated display shelves and a recessed false ceiling. The visualization explores how lighting, furniture placement and material combinations influence the overall character of the space.",
+    cover: livingRoom01.url,
+    images: [
+      { src: livingRoom01.url, caption: "Front-facing view — complete living room composition" },
+      { src: livingRoom02.url, caption: "Wide perspective — entertainment wall, window and seating" },
+      { src: livingRoom03.url, caption: "Reverse perspective — TV wall and seating arrangement" },
+    ],
+    highlights: [
+      "Contemporary minimalist interiors",
+      "Customized TV and entertainment unit",
+      "Wooden and marble-finish wall panelling",
+      "Recessed false ceiling",
+      "Concealed cove lighting",
+      "Neutral furniture and soft furnishings",
+      "Integrated display shelves",
+      "Material and lighting visualization",
+    ],
+    software: ["SketchUp", "Enscape"],
+  },
+  {
+    id: "residential-interiors-rendering",
+    title: "Residential Interiors | 3D Rendering",
+    category: "Interior Visualization & Residential Design",
+    summary:
+      "A collection of residential interior visualizations exploring bedroom design, living spaces, customized furniture, lighting and material combinations.",
+    description:
+      "This residential visualization project explores multiple interior spaces through detailed 3D renderings. The design incorporates warm wooden finishes, decorative wall treatments, customized furniture, textured surfaces and layered lighting.\n\nThe project focuses on bedroom interiors, entertainment units, seating arrangements, bathroom finishes and spatial relationships. Multiple camera perspectives, including a top view, demonstrate furniture placement, circulation and the relationship between different design elements.",
+    cover: residentialRendering01.url,
+    images: [
+      { src: residentialRendering01.url, caption: "Bedroom interior — frontal view with feature wall and bed" },
+      { src: residentialRendering02.url, caption: "Bedroom TV wall and illuminated display console" },
+      { src: residentialRendering03.url, caption: "Bedroom interior — feature wall and bedside perspective" },
+      { src: residentialRendering04.url, caption: "Bedroom furniture layout — overhead view" },
+      { src: residentialRendering05.url, caption: "Bedroom interior — dressing wall and bedside detail" },
+      { src: residentialRendering06.url, caption: "Bathroom interior — green tile and vanity detail" },
+      { src: residentialRendering07.url, caption: "Living and seating area — TV wall and display shelving" },
+      { src: residentialRendering08.url, caption: "Bedroom interior — wide view toward the entertainment wall" },
+    ],
+    highlights: [
+      "Contemporary bedroom interiors",
+      "Decorative feature walls",
+      "Customized furniture and storage",
+      "TV unit design",
+      "Wooden textures and decorative finishes",
+      "Bathroom visualization",
+      "Living and seating area design",
+      "Ambient and accent lighting",
+      "Multiple interior perspectives",
+    ],
+    software: ["SketchUp", "Enscape"],
+    video: { src: walkthroughVideo.url, poster: residentialRendering01.url },
+    links: [{ label: "View Full Project PDF", href: residentialRenderingPdf.url }],
+  },
+  {
     id: "residence",
-    title: "Residence — Complete Working Drawing Set",
+    title: "Residence | Complete Working Drawing Set",
     summary:
       "A full three-level residence documented end to end: zoning and bubble diagrams, furniture layout plans, flooring, false ceiling, electrical, sections and coloured presentation plans.",
     description:
@@ -151,7 +249,7 @@ export const projects: Project[] = [
   },
   {
     id: "studio-apartment",
-    title: "Studio Apartment — MM33 Case Study & Design",
+    title: "Studio Apartment | MM33 Case Study & Design",
     summary:
       "Academic studio-apartment project: case study, client brief, zoning, furniture layout plans, sectional elevation, mood board and a physical scale model.",
     description:
@@ -189,7 +287,7 @@ export const projects: Project[] = [
   },
   {
     id: "home-furniture-layout",
-    title: "My Home — Furniture Layout Plan",
+    title: "My Home | Furniture Layout Plan",
     summary:
       "A measured furniture layout plan of my own home: a 39'-0\" x 45'-0\" plot planned with bedrooms, living, dining, kitchen and covered parking.",
     description:

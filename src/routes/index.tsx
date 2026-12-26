@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import heroImage from "@/assets/hero-interior.jpg";
 import portrait from "@/assets/saksham-portrait.jpg.asset.json";
@@ -8,9 +8,11 @@ import { ProjectCard } from "@/components/ProjectCard";
 import {
   certificates,
   education,
+  experience,
   profile,
   projects,
   skills,
+  softwareProficiency,
   type Certificate,
   type Project,
 } from "@/data/portfolio";
@@ -22,13 +24,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Interior design portfolio of Saksham Gupta: residential interiors, studio apartment design, space planning, 2D drafting and visualization.",
+          "Interior design portfolio of Saksham Gupta, featuring residential interiors, 3D visualization, space planning, project experience and certificates.",
       },
       { property: "og:title", content: "Saksham Gupta — Interior Design Portfolio" },
       {
         property: "og:description",
         content:
-          "Selected interior design projects, certificates and contact details of Saksham Gupta.",
+          "Selected interior design and 3D rendering projects, experience, certificates and contact details of Saksham Gupta.",
       },
     ],
   }),
@@ -37,6 +39,7 @@ export const Route = createFileRoute("/")({
 
 const navLinks = [
   { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Certificates", href: "#certificates" },
   { label: "Contact", href: "#contact" },
@@ -45,15 +48,44 @@ const navLinks = [
 function Index() {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [activeCertificate, setActiveCertificate] = useState<Certificate | null>(null);
+  const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
+  const walkthroughVideoRef = useRef<HTMLVideoElement | null>(null);
+  const imageCount = activeProject?.images.length ?? 0;
+  const selectedImage =
+    activeImageIndex === null ? undefined : activeProject?.images[activeImageIndex];
+
+  useEffect(() => {
+    if (activeImageIndex === null) return;
+
+    const handleImageKeys = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        setActiveImageIndex(null);
+      } else if (event.key === "ArrowRight" && imageCount > 0) {
+        event.preventDefault();
+        setActiveImageIndex((current) =>
+          current === null ? null : (current + 1) % imageCount,
+        );
+      } else if (event.key === "ArrowLeft" && imageCount > 0) {
+        event.preventDefault();
+        setActiveImageIndex((current) =>
+          current === null ? null : (current - 1 + imageCount) % imageCount,
+        );
+      }
+    };
+
+    document.addEventListener("keydown", handleImageKeys, true);
+    return () => document.removeEventListener("keydown", handleImageKeys, true);
+  }, [activeImageIndex, imageCount]);
 
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-          <a href="#top" className="text-sm tracking-[0.28em] uppercase">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
+          <a href="#top" className="order-1 text-sm tracking-[0.28em] uppercase">
             Saksham Gupta
           </a>
-          <nav className="hidden items-center gap-8 md:flex">
+          <nav className="order-3 flex w-full flex-wrap justify-center gap-x-5 gap-y-2 py-2 sm:gap-x-7 md:order-2 md:w-auto md:py-0">
             {navLinks.map((l) => (
               <a
                 key={l.href}
@@ -64,7 +96,7 @@ function Index() {
               </a>
             ))}
           </nav>
-          <a href={profile.cvUrl} download className="btn-solid !py-2 !px-4">
+          <a href={profile.cvUrl} download className="btn-solid order-2 !px-4 !py-2 md:order-3">
             Download CV
           </a>
         </div>
@@ -107,6 +139,7 @@ function Index() {
             alt="Warm minimal residential interior with oak furniture and natural light"
             width={1600}
             height={1104}
+            fetchPriority="high"
             className="aspect-[4/3] w-full object-cover"
           />
         </section>
@@ -125,13 +158,26 @@ function Index() {
                 exposure to residential interiors and site coordination.
               </p>
 
-              <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              <h3 className="mt-8 text-xl">Skills</h3>
+              <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                 {skills.map((s) => (
                   <li
                     key={s}
                     className="border-b border-border pb-3 text-sm text-muted-foreground"
                   >
                     {s}
+                  </li>
+                ))}
+              </ul>
+
+              <h3 className="mt-12 text-xl">Software Proficiency</h3>
+              <ul className="mt-5 flex flex-wrap gap-3">
+                {softwareProficiency.map((software) => (
+                  <li
+                    key={software}
+                    className="border border-border bg-card px-4 py-2 text-sm"
+                  >
+                    {software}
                   </li>
                 ))}
               </ul>
@@ -150,10 +196,42 @@ function Index() {
           </div>
         </section>
 
+        {/* PAST EXPERIENCE */}
+        <section id="experience" className="border-t border-border bg-secondary/40">
+          <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-12 lg:gap-16 lg:py-28">
+            <div className="lg:col-span-4">
+              <p className="eyebrow">02 — Experience</p>
+              <h2 className="mt-3 text-4xl">Past Experience</h2>
+            </div>
+            <div className="border-t border-border pt-6 lg:col-span-8 lg:pt-0">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-6">
+                <div>
+                  <h3 className="text-2xl">{experience.role}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {experience.organization}
+                  </p>
+                </div>
+                <p className="eyebrow">{experience.type}</p>
+              </div>
+              <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                {experience.description}
+              </p>
+              <h4 className="mt-8 text-lg">Key Areas of Exposure</h4>
+              <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                {experience.areas.map((area) => (
+                  <li key={area} className="border-b border-border pb-3 text-sm text-muted-foreground">
+                    {area}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
         {/* PROJECTS */}
         <section id="projects" className="border-t border-border bg-secondary/40">
           <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
-            <p className="eyebrow">02 — Work</p>
+            <p className="eyebrow">03 — Work</p>
             <h2 className="mt-3 text-4xl sm:text-5xl">Selected Projects</h2>
             <div className="mt-14 space-y-20 lg:space-y-28">
               {projects.map((project, i) => (
@@ -161,7 +239,10 @@ function Index() {
                   key={project.id}
                   project={project}
                   index={i}
-                  onView={() => setActiveProject(project)}
+                  onView={() => {
+                    setActiveImageIndex(null);
+                    setActiveProject(project);
+                  }}
                 />
               ))}
             </div>
@@ -171,7 +252,7 @@ function Index() {
         {/* CERTIFICATES */}
         <section id="certificates" className="border-t border-border">
           <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
-            <p className="eyebrow">03 — Credentials</p>
+            <p className="eyebrow">04 — Credentials</p>
             <h2 className="mt-3 text-4xl">Certificates</h2>
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {certificates.map((c) => (
@@ -203,7 +284,7 @@ function Index() {
         {/* CONTACT */}
         <section id="contact" className="border-t border-border bg-secondary/40">
           <div className="mx-auto max-w-6xl px-6 py-20 text-center lg:py-28">
-            <p className="eyebrow">04 — Contact</p>
+            <p className="eyebrow">05 — Contact</p>
             <h2 className="mt-3 text-4xl sm:text-5xl">Let's Connect</h2>
             <div className="mt-8 space-y-1 text-sm">
               <p>
@@ -248,11 +329,16 @@ function Index() {
       {/* Project detail */}
       <Modal
         open={!!activeProject}
-        onClose={() => setActiveProject(null)}
+        onClose={() => {
+          walkthroughVideoRef.current?.pause();
+          setActiveImageIndex(null);
+          setActiveProject(null);
+        }}
         label={activeProject?.title ?? "Project"}
       >
         {activeProject && (
           <div>
+            {activeProject.category && <p className="eyebrow">{activeProject.category}</p>}
             <h2 className="text-3xl">{activeProject.title}</h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               {activeProject.description}
@@ -273,30 +359,68 @@ function Index() {
               </div>
             )}
 
-            <div className="mt-8 space-y-8">
-              {activeProject.images.map((img) => (
+            {activeProject.video && (
+              <section className="mt-10">
+                <h3 className="text-xl">3D Walkthrough</h3>
+                <video
+                  ref={walkthroughVideoRef}
+                  src={activeProject.video.src}
+                  poster={activeProject.video.poster}
+                  controls
+                  playsInline
+                  preload="none"
+                  aria-label="3D Walkthrough"
+                  className="mt-4 w-full bg-secondary"
+                />
+              </section>
+            )}
+
+            <div className="mt-10 grid gap-5 sm:grid-cols-2">
+              {activeProject.images.map((img, index) => (
                 <figure key={img.caption}>
-                  <img
-                    src={img.src}
-                    alt={img.caption}
-                    loading="lazy"
-                    width={1400}
-                    height={1000}
-                    className="w-full object-cover"
-                  />
-                  <figcaption className="eyebrow mt-2">{img.caption}</figcaption>
+                  <button
+                    type="button"
+                    onClick={() => setActiveImageIndex(index)}
+                    aria-label={`Enlarge image: ${img.caption}`}
+                    className="block w-full overflow-hidden bg-secondary text-left"
+                  >
+                    <span className="block aspect-[16/10] w-full">
+                      <img
+                        src={img.src}
+                        alt={img.caption}
+                        loading="lazy"
+                        width={1400}
+                        height={875}
+                        className="h-full w-full object-contain"
+                      />
+                    </span>
+                  </button>
+                  <figcaption className="eyebrow mt-3">{img.caption}</figcaption>
                 </figure>
               ))}
             </div>
+
             <div className="mt-10 grid gap-8 sm:grid-cols-2">
-              <div>
-                <h3 className="text-lg">Materials &amp; Finishes</h3>
-                <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
-                  {activeProject.materials.map((m) => (
-                    <li key={m}>{m}</li>
-                  ))}
-                </ul>
-              </div>
+              {activeProject.highlights && (
+                <div>
+                  <h3 className="text-lg">Design Highlights</h3>
+                  <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
+                    {activeProject.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {activeProject.materials && (
+                <div>
+                  <h3 className="text-lg">Materials &amp; Finishes</h3>
+                  <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
+                    {activeProject.materials.map((material) => (
+                      <li key={material}>{material}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <div>
                 <h3 className="text-lg">Software Used</h3>
                 <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
@@ -309,6 +433,67 @@ function Index() {
           </div>
         )}
       </Modal>
+
+      {activeProject && selectedImage && activeImageIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Project image preview"
+          className="fixed inset-0 z-[60] flex flex-col bg-foreground px-4 py-5 text-background sm:px-8 sm:py-7"
+          onClick={(event) => event.stopPropagation()}
+        >
+          <div className="flex items-center justify-between gap-4">
+            <p className="eyebrow text-background/70">
+              {String(activeImageIndex + 1).padStart(2, "0")} / {String(imageCount).padStart(2, "0")}
+            </p>
+            <button
+              type="button"
+              onClick={() => setActiveImageIndex(null)}
+              className="border border-background/50 px-4 py-2 text-xs uppercase tracking-[0.16em]"
+            >
+              Close preview
+            </button>
+          </div>
+          <div className="flex min-h-0 flex-1 items-center justify-center gap-3 py-5 sm:gap-8">
+            <button
+              type="button"
+              aria-label="Previous image"
+              onClick={() =>
+                setActiveImageIndex((current) =>
+                  current === null || imageCount === 0
+                    ? current
+                    : (current - 1 + imageCount) % imageCount,
+                )
+              }
+              className="shrink-0 px-2 py-4 text-3xl text-background/80 hover:text-background"
+            >
+              ‹
+            </button>
+            <img
+              src={selectedImage.src}
+              alt={selectedImage.caption}
+              width={1920}
+              height={1080}
+              className="max-h-full min-w-0 flex-1 object-contain"
+            />
+            <button
+              type="button"
+              aria-label="Next image"
+              onClick={() =>
+                setActiveImageIndex((current) =>
+                  current === null || imageCount === 0 ? current : (current + 1) % imageCount,
+                )
+              }
+              className="shrink-0 px-2 py-4 text-3xl text-background/80 hover:text-background"
+            >
+              ›
+            </button>
+          </div>
+          <p aria-live="polite" className="text-center text-sm text-background/80">
+            {selectedImage.caption}
+          </p>
+        </div>
+      )}
 
       {/* Certificate viewer */}
       <Modal
